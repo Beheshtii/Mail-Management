@@ -5,24 +5,52 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a2fb3849-0b29-48d0-ae26-5d1c488d7e4e" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Company/forms.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Company/templates/dashboard.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Company/templates/employees.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Company/urls.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/Vazirmatn_font_face.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/all.min.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/bootstrap.rtl.min.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/custom.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/login.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/main.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/my.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/fonts/Vazir.woff" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/fonts/Vazir.woff2" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/default-avatar.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/js/Script.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/js/bootstrap.bundle.min.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/js/custom.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/shared/_layout.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/shared/styles.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/f19809d4-911f-4e1f-8982-ccb9411c650c.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/f19809d4-911f-4e1f-8982-ccb9411c650c.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Account/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Account/admin.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Account/apps.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Account/migrations/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Account/models.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Account/tests.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Account/views.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Company/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/migrations/0001_initial.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/migrations/0002_alter_employee_department.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Company/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Mails/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/Mails/settings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Mails/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/Mails/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/database.sqlite3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/uploads/images/attachments/2025/06/23/images.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/uploads/images/avatar/images.jpg" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="CSS File" />
+        <option value="JavaScript File" />
+        <option value="Python Script" />
+        <option value="HTML File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -36,23 +64,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Django Server.Mails.executor": "Run",
-    "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "master",
-    "last_opened_file_path": "I:/Mails/database.sqlite3",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;Django Server.Mails.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;I:/Mails/static/css&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="I:\Mails\static\css" />
+      <recent name="I:\Mails\static" />
+      <recent name="I:\Mails\static\js" />
+      <recent name="I:\Mails\static\images" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="Mails" type="Python.DjangoServer" factoryName="Django server">
       <module name="Mails" />
@@ -106,7 +145,23 @@
       <workItem from="1750688148901" duration="2386000" />
       <workItem from="1750690703022" duration="839000" />
       <workItem from="1750691613263" duration="344000" />
-      <workItem from="1750691966874" duration="3198000" />
+      <workItem from="1750691966874" duration="3771000" />
+      <workItem from="1750703423180" duration="48000" />
+      <workItem from="1750792523720" duration="478000" />
+      <workItem from="1750793028797" duration="6000" />
+      <workItem from="1750795198185" duration="67000" />
+      <workItem from="1750795285238" duration="248000" />
+      <workItem from="1750796203385" duration="652000" />
+      <workItem from="1750796874677" duration="164000" />
+      <workItem from="1750853342348" duration="372000" />
+      <workItem from="1750853948562" duration="6620000" />
+      <workItem from="1750860634321" duration="5378000" />
+      <workItem from="1750866510632" duration="461000" />
+      <workItem from="1750867035958" duration="240000" />
+      <workItem from="1750867313176" duration="104000" />
+      <workItem from="1750868115206" duration="127000" />
+      <workItem from="1750868266920" duration="3218000" />
+      <workItem from="1750949263305" duration="5125000" />
     </task>
     <servers />
   </component>

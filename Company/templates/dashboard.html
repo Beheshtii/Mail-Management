@@ -1,0 +1,109 @@
+{% extends 'shared/_layout.html' %}
+{% load static %}
+
+{% block title %}
+	داشبورد
+{% endblock %}
+
+{% block content %}
+<div class="main-content" id="mainContent">
+    <div class="dashboard-header mb-4">
+        <div>
+            <h2>داشبورد</h2>
+        </div>
+        <div class="user-info">
+            <img src="{% if user.avatar %} {{ user.avatar.url }} {% else %} {% static 'images/default-avatar.png' %} {% endif %}" class="user-avatar" alt="User">
+            <span class="user-name">{{ user.get_full_name }}</span>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-lg-4 col-md-4 mb-4">
+            <div class="stat-card">
+                <div class="stat-title"> تعداد نامه های امروز {{  department.title }}</div>
+                <div class="stat-value">{{ count_letters_today }}</div></div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card">
+                <div class="stat-title">تعداد کل نامه های {{ department.title }}</div>
+                <div class="stat-value">{{ count_letters_department }}</div>
+            </div>
+        </div>
+        {% if user.is_staff %}
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="stat-card">
+                    <div class="stat-title">تعداد کل نامه ها</div>
+                    <div class="stat-value">{{ total_letters }}</div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    {#    فرم ثبت نامه   #}
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="chart-card">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        {{ form.title }}
+                    </div>
+
+                    <div class="row row-equal-spacing">
+                        <div class="col-md-6">
+                            {{ form.priority }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.department }}
+                        </div>
+                    </div>
+
+                    <div class="scrollable-container">
+                        <div class="scrollable-text">
+                            {{ form.content }}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form.attachment }}
+                    </div>
+
+                    <button type="submit" class="btn btn-submit">ثبت اطلاعات</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+	{% if form.errors %}
+        {% for field in form %}
+            {% for error in field.errors %}
+                <script>
+                    Toastify({
+                        text: "{{ field.label }}: {{ error }}",
+                        duration: 5000,
+                        close: true,
+                        gravity: "bottom",
+                        position: "right",
+                        backgroundColor: "linear-gradient(to right, #ff416c, #ff4b2b)",
+                    }).showToast();
+                </script>
+            {% endfor %}
+        {% endfor %}
+    {% endif %}
+
+    {% for message in messages %}
+        <script>
+            Toastify({
+                text: "{{ message }}",
+                duration: 3000,
+                close: true,
+                gravity: "bottom",
+                position: "right",
+                backgroundColor: "{% if message.tags == 'error' %}linear-gradient(to right, #ff416c, #ff4b2b){% else %}linear-gradient(to right, #00b09b, #96c93d){% endif %}",
+            }).showToast();
+        </script>
+    {% endfor %}
+{% endblock %}

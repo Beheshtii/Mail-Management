@@ -1,6 +1,4 @@
 from django.contrib import admin
-
-import Company
 from Company.models import *
 
 # Register your models here.
