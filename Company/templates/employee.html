@@ -1,0 +1,24 @@
+{% extends 'shared/_layout.html' %}
+{% load static %}
+
+{% block title %}
+	کارمندان
+{% endblock %}
+
+{% block content %}
+	<div class="main-content" id="employeeContent">
+        <div class="dashboard-header mb-4">
+            <div>
+                <h2>کارمندان</h2>
+            </div>
+            <div class="user-info">
+                <img src="{% if user.avatar %} {{ user.avatar.url }} {% else %} {% static 'images/default-avatar.png' %} {% endif %}" class="user-avatar" alt="User">
+                <span class="user-name">{{ user.get_full_name }}</span>
+            </div>
+        </div>
+
+        <div class="row md-4" id="employees">
+            {% include 'includes/employee_change_status.html' with user=user employees=employees %}
+        </div>
+    </div>
+{% endblock %}

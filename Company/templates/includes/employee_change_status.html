@@ -1,0 +1,27 @@
+{% load static %}
+
+
+{% for employee in employees %}
+<div class="col-lg-6 col-md-6 mb-6">
+    <div class="stat-card">
+        <div class="user-info">
+            <img src="{% if employee.avatar %} {{ employee.avatar.url }} {% else %} {% static 'images/default-avatar.png' %} {% endif %}" class="user-avatar avatar" alt="User" width="50" height="50">
+            <span class="user-name">{{ employee.get_full_name }}</span>
+        </div>
+
+        <div class="stat-desc">تعداد نامه های ارسالی: {{ employee.sent_letters.count }}</div>
+        <div class="stat-value">حوضه فعالیت: {{ employee.department }}</div>
+
+        <br>
+
+        <a class="btn btn-outline-primary" href="">نامه های کاربر</a>
+        <a class="btn btn-outline-warning" href="">ویرایش اطلاعات</a>
+        {% if employee.is_active %}
+            <a class="btn btn-outline-danger" onclick="changeUserStatus({{ employee.id }})">مسدود کردن</a>
+            {% else %}
+            <a class="btn btn-outline-success" onclick="changeUserStatus({{ employee.id }})">لغو مسدودیت</a>
+        {% endif %}
+
+    </div>
+</div>
+{% endfor %}

@@ -1,0 +1,36 @@
+{% load polls_extras %}
+
+{% if letters %}
+	{% for letter in letters %}
+    <div class="col-md-12">
+        <div class="chart-card">
+            <div class="letter-container rounded-1">
+                <!-- ردیف اول: ارسال&zwnj;کننده - دریافت&zwnj;کننده - تاریخ -->
+                <div class="letter-header w-100 row text-center text-md-start d-flex justify-content-between flex-wrap">
+                    <div class="col-12 col-sm-12 col-md-4 mb-2">ارسال کننده : <span>{{ letter.sender.get_full_name }}</span></div>
+                    <div class="col-12 col-sm-12 col-md-4 mb-2">دریافت کننده : <span>{{ letter.receiver.title }}</span></div>
+                    <div class="col-12 col-sm-12 col-md-4 mb-2">تاریخ ارسال : <span>{{ letter.created_at | show_jalali_datetime}}</span></div>
+                </div>
+
+                <!-- ردیف دوم: عنوان - میزان اهمیت - شماره -->
+                <div class="letter-meta w-100 text-center text-md-start d-flex justify-content-between flex-wrap">
+                    <div class="col-12 col-md-4 mb-2">عنوان : <span>{{ letter.title }}</span></div>
+                    <div class="col-12 col-md-4 mb-2">میزان اهمیت : <span>{% if letter.priority == 1%}کم{% elif letter.priority == 2 %}متوسط{% else %}زیاد{% endif %}</span></div>
+                    <div class="col-12 col-md-4 mb-2">کد نامه : <span>{{ letter.letter_id | convert_en_to_fa }}</span></div>
+                </div>
+
+                <!-- محتوای نامه -->
+                <div class="letter-content">
+                    {{ letter.content }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+    {% else %}
+    <div class="col-md-12">
+        <div class="chart-card">
+            <div class="alert alert-danger">نامه‌ای یافت نشد</div>
+        </div>
+    </div>
+{% endif %}

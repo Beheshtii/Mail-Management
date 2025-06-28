@@ -1,61 +1,121 @@
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.utils import timezone
+import jdatetime
+
+
 
 
 class Department(models.Model):
-    title = models.CharField(max_length=100)
-    url_title = models.CharField(max_length=100)
+    title = models.CharField(max_length=100, verbose_name='عنوان دپارتمان')
+    url_title = models.CharField(max_length=100, verbose_name='عنوان در URL')
 
     class Meta:
         db_table = 'department'
+        verbose_name = 'دپارتمان'
+        verbose_name_plural = 'دپارتمان‌ها'
 
     def __str__(self):
         return self.title
 
+
 class EmployeeManager(BaseUserManager):
-    def create_user(self, username, email=None, password=None, **extra_fields):
+    def create_user(self, username, password=None, **extra_fields):
         if not username:
             raise ValueError('The Username must be set')
-        email = self.normalize_email(email)
-        user = self.model(username=username, email=email, **extra_fields)
+
+        user = self.model(username=username, **extra_fields)
         user.set_password(password)
         user.save(using=self._db)
         return user
 
-    def create_superuser(self, username, email=None, password=None, **extra_fields):
+    def create_superuser(self, username, password=None, **extra_fields):
+        extra_fields.setdefault('is_administrator', True)
         extra_fields.setdefault('is_staff', True)
         extra_fields.setdefault('is_superuser', True)
         extra_fields.setdefault('is_active', True)
 
-        if extra_fields.get('is_staff') is not True:
-            raise ValueError('Superuser must have is_staff=True.')
+        if extra_fields.get('is_administrator') is not True:
+            raise ValueError('Superuser must have is_administrator=True.')
         if extra_fields.get('is_superuser') is not True:
             raise ValueError('Superuser must have is_superuser=True.')
-        return self.create_user(username, email, password, **extra_fields)
+
+        return self.create_user(username, password, **extra_fields)
 
 class Employee(AbstractBaseUser, PermissionsMixin):
-    username = models.CharField(max_length=150, unique=True)
-    phone_number = models.CharField(max_length=11, unique=True)
-    email = models.EmailField(unique=True, blank=True, null=True)
-    first_name = models.CharField(max_length=30, blank=True)
-    last_name = models.CharField(max_length=150, blank=True)
-    is_staff = models.BooleanField(default=False)
-    is_active = models.BooleanField(default=True)
-    date_joined = models.DateTimeField(default=timezone.now)
+    username = models.CharField(
+        max_length=150,
+        unique=True,
+        verbose_name='نام کاربری'
+    )
+    phone_number = models.CharField(
+        max_length=11,
+        unique=True,
+        null=True,
+        blank=True,
+        verbose_name='شماره تلفن'
+    )
+    first_name = models.CharField(
+        max_length=30,
+        blank=True,
+        verbose_name='نام'
+    )
+    last_name = models.CharField(
+        max_length=150,
+        blank=True,
+        verbose_name='نام خانوادگی'
+    )
+    is_administrator = models.BooleanField(
+        default=False,
+        verbose_name='مدیر سیستم'
+    )
+    is_staff = models.BooleanField(
+        default=False,
+        verbose_name='دسترسی ادمین'
+    )
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name='فعال'
+    )
+    date_joined = models.DateTimeField(
+        default=timezone.now,
+        verbose_name='تاریخ عضویت'
+    )
 
-    department = models.ForeignKey(to='Department', on_delete=models.CASCADE, related_name='employees', null=True, blank=True)
-    avatar = models.ImageField(upload_to='images/avatar', null=True, blank=True)
-    about_me = models.TextField(null=True, blank=True)
-    address = models.TextField(null=True, blank=True)
+    department = models.ForeignKey(
+        to='Department',
+        on_delete=models.CASCADE,
+        related_name='employees',
+        null=True,
+        blank=True,
+        verbose_name='دپارتمان'
+    )
+    avatar = models.ImageField(
+        upload_to='images/avatar',
+        null=True,
+        blank=True,
+        verbose_name='تصویر پروفایل'
+    )
+    about_me = models.TextField(
+        null=True,
+        blank=True,
+        verbose_name='درباره من'
+    )
+    address = models.TextField(
+        null=True,
+        blank=True,
+        verbose_name='آدرس'
+    )
 
     objects = EmployeeManager()
 
     USERNAME_FIELD = 'username'
-    REQUIRED_FIELDS = ['email']
+    REQUIRED_FIELDS = []
 
     class Meta:
         db_table = 'employee'
+        verbose_name = 'کارمند'
+        verbose_name_plural = 'کارمندان'
 
     def __str__(self):
         return f"{self.first_name} {self.last_name} ({self.username})"
@@ -66,18 +126,50 @@ class Employee(AbstractBaseUser, PermissionsMixin):
     def get_short_name(self):
         return self.first_name
 
+    # For Django admin compatibility
+    def has_perm(self, perm, obj=None):
+        return self.is_administrator
+
+    def has_module_perms(self, app_label):
+        return self.is_administrator
+
 class Letter(models.Model):
-    title = models.CharField(max_length=100)
-    content = models.TextField()
-    sender = models.ForeignKey(to='Employee', on_delete=models.CASCADE, related_name='sent_letters')
-    receiver = models.ForeignKey(to='Department', on_delete=models.CASCADE, related_name='received_letters')
-    priority = models.IntegerField(default=1)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-    attachment = models.FileField(upload_to='images/attachments/%Y/%m/%d', blank=True, null=True)
+    letter_id = models.CharField(max_length=14, blank=True)
+    title = models.CharField(max_length=100, verbose_name='عنوان نامه')
+    content = models.TextField(verbose_name='محتوای نامه')
+    sender = models.ForeignKey(
+        to='Employee',
+        on_delete=models.CASCADE,
+        related_name='sent_letters',
+        verbose_name='فرستنده'
+    )
+    receiver = models.ForeignKey(
+        to='Department',
+        on_delete=models.CASCADE,
+        related_name='received_letters',
+        verbose_name='گیرنده'
+    )
+    priority = models.IntegerField(default=1, verbose_name='اولویت')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='تاریخ ایجاد')
+    updated_at = models.DateTimeField(auto_now=True, verbose_name='تاریخ بروزرسانی')
+    attachment = models.FileField(
+        upload_to='images/attachments/%Y/%m/%d',
+        blank=True,
+        null=True,
+        verbose_name='فایل پیوست'
+    )
 
     class Meta:
         db_table = 'letter'
+        verbose_name = 'نامه'
+        verbose_name_plural = 'نامه‌ها'
+        ordering = ['-created_at']
+
+    def save(self, *args, **kwargs):
+        if not self.letter_id:
+            jalali_datetime = jdatetime.datetime.fromgregorian(datetime=timezone.now())
+            self.letter_id = jalali_datetime.strftime('%Y%m%d%H%M%S')
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.title

@@ -8,3 +8,19 @@ function showAlertf() {
       position: "left", // `left`, `center` or `right`
         }).showToast();
 }
+
+function changeUserStatus(userId){
+    $.get('/employee/change-status/?user_id=' + userId).then(
+        res => {
+            $('#employees').html(res.content)
+        }
+    )
+}
+
+function filterByDepartment(department){
+    $.get('/employee/letters/?department=' + department).then(
+        res => {
+            $('#letters').html(res.content)
+        }
+    )
+}

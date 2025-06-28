@@ -5,37 +5,32 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a2fb3849-0b29-48d0-ae26-5d1c488d7e4e" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Company/forms.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Company/templates/dashboard.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Company/templates/employees.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Company/urls.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/Vazirmatn_font_face.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/all.min.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/bootstrap.rtl.min.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/custom.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/login.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/main.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/my.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/fonts/Vazir.woff" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/fonts/Vazir.woff2" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/default-avatar.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/js/Script.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/js/bootstrap.bundle.min.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/js/custom.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/shared/_layout.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/shared/styles.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/f19809d4-911f-4e1f-8982-ccb9411c650c.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/f19809d4-911f-4e1f-8982-ccb9411c650c.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Company/templates/add_new_employee.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Company/templates/employee.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Company/templates/includes/employee_change_status.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Company/templates/letters.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Company/templates/login.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Company/templates/profile.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/polls/templatetags/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/polls/templatetags/polls_extras.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/letter.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/f19809d4-911f-4e1f-8982-ccb9411c650c.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/f19809d4-911f-4e1f-8982-ccb9411c650c/storage_v2/_src_/schema/main.uQUzAA.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/forms.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Company/migrations/0001_initial.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/migrations/0002_alter_employee_department.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Company/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/templates/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/templates/employees.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/includes/letters_include.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Company/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Mails/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/Mails/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Mails/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/Mails/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/database.sqlite3" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/uploads/images/attachments/2025/06/23/images.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/uploads/images/avatar/images.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/login.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/login.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/js/custom.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/js/custom.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/shared/_layout.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/shared/_layout.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,7 +67,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
+    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;last_opened_file_path&quot;: &quot;I:/Mails/static/css&quot;,
     &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
@@ -90,6 +85,10 @@
       <recent name="I:\Mails\static" />
       <recent name="I:\Mails\static\js" />
       <recent name="I:\Mails\static\images" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="I:\Mails\Company\templates" />
+      <recent name="I:\Mails\Company\templates\includes" />
     </key>
   </component>
   <component name="RunManager">
@@ -161,7 +160,23 @@
       <workItem from="1750867313176" duration="104000" />
       <workItem from="1750868115206" duration="127000" />
       <workItem from="1750868266920" duration="3218000" />
-      <workItem from="1750949263305" duration="5125000" />
+      <workItem from="1750949263305" duration="5980000" />
+      <workItem from="1750955302729" duration="196000" />
+      <workItem from="1750955667022" duration="1874000" />
+      <workItem from="1750958583601" duration="1613000" />
+      <workItem from="1750960264506" duration="220000" />
+      <workItem from="1751109043177" duration="4000" />
+      <workItem from="1751109351331" duration="3369000" />
+      <workItem from="1751113343249" duration="24000" />
+      <workItem from="1751113431156" duration="8318000" />
+      <workItem from="1751122666860" duration="58000" />
+      <workItem from="1751122741856" duration="220000" />
+      <workItem from="1751123028935" duration="3451000" />
+      <workItem from="1751126546152" duration="1713000" />
+      <workItem from="1751129970671" duration="86000" />
+      <workItem from="1751130104481" duration="5098000" />
+      <workItem from="1751135473750" duration="2179000" />
+      <workItem from="1751137690809" duration="591000" />
     </task>
     <servers />
   </component>

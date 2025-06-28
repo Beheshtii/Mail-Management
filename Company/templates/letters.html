@@ -1,0 +1,36 @@
+{% extends 'shared/_layout.html' %}
+{% load polls_extras %}
+
+{% block title %}
+	نامه ها
+{% endblock %}
+
+{% block style %}
+    <link rel="stylesheet" href="/static/css/letter.css">
+{% endblock %}
+
+{% block content %}
+<div class="main-content" id="mainContent">
+    <div class="row mb-4">
+        {% if request.user.is_administrator %}
+        	<div class="col-md-12">
+                <div class="chart-card">
+
+                    <div class="col-md-6">
+                        <select class="form-select" id="importance" onchange="filterByDepartment(this.value)">
+                            <option selected="" disabled="">فیلتر بر اساس</option>
+                            {% for department in departments %}
+                            	<option value="{{ department.url_title }}">{{ department.title }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    <div id="letters">
+        {% include 'includes/letters_include.html' with letters=letters %}
+    </div>
+
+    </div>
+</div>
+{% endblock %}
