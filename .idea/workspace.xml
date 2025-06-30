@@ -5,37 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a2fb3849-0b29-48d0-ae26-5d1c488d7e4e" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Company/signals.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Company/templates/change_password.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Company/templates/edit_employee_department.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Company/templates/includes/script_include.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/lib/lightbox/css/lightbox.min.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/lib/lightbox/images/close.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/lib/lightbox/images/loading.gif" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/lib/lightbox/images/next.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/lib/lightbox/images/prev.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/lib/lightbox/js/lightbox-plus-jquery.min.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/lib/lightbox/js/lightbox.min.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Company/templates/edit_letter.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/apps.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Company/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/forms.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/migrations/0001_initial.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/migrations/0002_employee_is_staff.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/migrations/0003_alter_employee_phone_number.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/templates/add_new_employee.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/add_new_employee.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/templates/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/dashboard.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/templates/includes/employee_change_status.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/includes/employee_change_status.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Company/templates/includes/letters_include.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/includes/letters_include.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/templates/letters.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/letters.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/templates/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/login.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Company/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/profile.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Company/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Company/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/polls/templatetags/polls_extras.py" beforeDir="false" afterPath="$PROJECT_DIR$/polls/templatetags/polls_extras.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/letter.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/letter.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/shared/_layout.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/shared/_layout.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -189,7 +165,7 @@
       <workItem from="1751278994028" duration="3405000" />
       <workItem from="1751283531407" duration="368000" />
       <workItem from="1751284110953" duration="3706000" />
-      <workItem from="1751288146602" duration="117000" />
+      <workItem from="1751288146602" duration="9846000" />
     </task>
     <servers />
   </component>

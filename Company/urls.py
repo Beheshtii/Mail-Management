@@ -18,4 +18,6 @@ urlpatterns = [
     path('employee/add/', views.AddEmployeeView.as_view(), name='add-employee'),
     path('employee/edit/<str:username>', views.EditEmployeeView.as_view(), name='edit-employee'),
 
+    path('letter/edit/<str:letter_id>', views.EditLetterView.as_view(), name='edit-letter'),
+
 ]

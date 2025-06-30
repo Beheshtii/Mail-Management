@@ -247,8 +247,27 @@ class EmployeeLettersView(View):
 
 @method_decorator(login_required, name='dispatch')
 class EditLetterView(View):
-    def get(self, request):
-        pass
+    def get(self, request, letter_id):
+        letter = Letter.objects.filter(letter_id=letter_id, sender=request.user).first()
+        form = EditLetterModelForm(instance=letter)
+
+        return render(request, 'edit_letter.html', {'letter': letter, 'form': form})
+
+    def post(self, request, letter_id):
+        letter = Letter.objects.filter(letter_id=letter_id, sender=request.user).first()
+        form = EditLetterModelForm(request.POST, request.FILES, instance=letter)
+
+        if form.is_valid():
+            if form.cleaned_data.get('del_attachment'):
+                if letter.attachment:
+                    letter.attachment.delete(save=False)
+                    letter.attachment = None
+                    letter.save()
+
+            form.save()
+            messages.success(request, 'تغییرات نامه با موفقیت ثبت شد')
+
+        return render(request, 'edit_letter.html', {'letter': letter, 'form': form})
 
 @method_decorator(administrator_required, name='dispatch')
 class AddEmployeeView(View):

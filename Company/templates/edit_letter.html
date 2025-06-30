@@ -1,0 +1,60 @@
+{% extends 'shared/_layout.html' %}
+
+{% block title %}
+	ویرایش نامه
+{% endblock %}
+
+{% block style %}
+    <link rel="stylesheet" href="/static/css/letter.css">
+    <link rel="stylesheet" href="/static/lib/lightbox/css/lightbox.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="main-content justify-content-center" id="mainContent">
+    <div class="row mb-4">
+        <div class="col-md-3"></div>
+        <div class="col-md-6">
+            {% if letter %}
+            	<div class="chart-card">
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form.title }}
+                        {{ form.priority }}
+                        {{ form.receiver }}
+                        {{ form.content }}
+                        <hr>
+
+                        {% if form.instance.attachment %}
+                            <div class="alert alert-info">
+                                <a href="{{ form.instance.attachment.url }}"
+                                   data-lightbox="image-{{ form.instance.id }}"
+                                   data-title="{{ form.instance.title }}">
+                                     {{ form.attachment.help_text }}
+                                </a>
+                                <div style="color: #1a1d20" class="mt-2">
+                                    <label>
+                                        {{ form.del_attachment }} پاک کردن فایل فعلی
+                                    </label>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        {{ form.attachment }}
+
+                        <button type="submit" class="btn btn-submit">ذخیره کردن تغییرات</button>
+                    </form>
+                </div>
+            {% else %}
+                <div class="alert alert-danger">یافت نشد</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+    <script src="/static/lib/lightbox/js/lightbox.min.js"></script>
+    <script src="/static/lib/lightbox/js/lightbox-plus-jquery.min.js"></script>
+    {% include 'includes/script_include.html' with form=form messages=messages %}
+{% endblock %}

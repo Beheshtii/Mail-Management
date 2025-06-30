@@ -317,3 +317,84 @@ class EditEmployeeModelForm(forms.ModelForm):
         required=False
     )
 
+
+class EditLetterModelForm(forms.ModelForm):
+    class Meta:
+        model = Letter
+        fields = ('title', 'priority', 'receiver', 'content', 'attachment')
+
+    PRIORITY_CHOICES = (
+        (1, 'کم'),
+        (2, 'متوسط'),
+        (3, 'زیاد')
+    )
+
+    title = forms.CharField(
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'عنوان را وارد کنید'
+        }),
+        label='عنوان'
+    )
+
+    priority = forms.ChoiceField(
+        choices=PRIORITY_CHOICES,
+        widget=forms.Select(attrs={
+            'class': 'form-select'
+        }),
+        label='میزان اهمیت'
+    )
+
+    receiver = forms.ModelChoiceField(
+        queryset=Department.objects.all(),
+        widget=forms.Select(attrs={
+            'class': 'form-select'
+        }),
+        label='بخش مورد نظر',
+        empty_label="---------",  # برای نمایش گزینه خالی اول
+        required=True
+    )
+
+    content = forms.CharField(
+        widget=forms.Textarea(attrs={
+            'class': 'form-control',
+            'placeholder': 'توضیحات خود را وارد کنید...',
+            'rows': 7
+        }),
+        label='توضیحات'
+    )
+
+    attachment = forms.FileField(
+        required=False,
+        widget=forms.FileInput(attrs={
+            'class': 'form-control',
+            'accept': 'image/*,.jpg,.jpeg,.png,.gif,.webp,.bmp'
+        }),
+        label='آپلود عکس',
+        validators=[validate_image_file]
+    )
+
+    del_attachment = forms.BooleanField(
+        widget=forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+        label='پاک کردن',
+        required=False
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if cleaned_data.get('del_attachment') and not cleaned_data.get('attachment'):
+            # اگر کاربر خواست فایل را حذف کند و فایل جدیدی آپلود نکرده باشد
+            if self.instance.attachment:
+                self.instance.attachment.delete(save=False)
+                self.instance.attachment = None
+        return cleaned_data
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # نمایش فایل پیوست فعلی اگر وجود دارد
+        if self.instance and self.instance.attachment:
+            current_file = os.path.basename(self.instance.attachment.name)
+            self.fields['attachment'].help_text = f'فایل فعلی: {current_file}'
+            self.fields['attachment'].widget.attrs['data-current-file'] = current_file
+

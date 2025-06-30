@@ -32,13 +32,7 @@
                     <div class="col-12 col-md-4 mb-2">
                         <i class="fas fa-exclamation-triangle me-2"></i>میزان اهمیت:
                         <span>
-                            {% if letter.priority == 1 %}
-                                کم
-                            {% elif letter.priority == 2 %}
-                                متوسط
-                            {% else %}
-                                زیاد
-                            {% endif %}
+                            {% if letter.priority == 1 %}کم{% elif letter.priority == 2 %}متوسط{% else %}زیاد{% endif %}
                         </span>
                     </div>
                     <div class="col-12 col-md-4 mb-2">
@@ -63,7 +57,7 @@
                         <br>
                         <br>
                         <div class="col-md-2">
-                            <div class="btn btn-outline-primary">ویرایش</div>
+                            <a class="btn btn-outline-primary" href="{% url 'edit-letter' letter_id=letter.letter_id %}">ویرایش</a>
                         </div>
                     {% endif %}
                 </div>
