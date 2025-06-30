@@ -77,7 +77,7 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="{% url 'employee-letters' %}">
+                <a class="nav-link {% if request.resolver_match.url_name == 'employee-letters' %} active {% endif %}" href="{% url 'employee-letters' %}">
                     <i class="fa fa-envelope"></i>
                     <span class="menu-label">نامه ها</span>
                 </a>
@@ -90,14 +90,14 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'add-employee' %}">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'add-employee' %} active {% endif %}" href="{% url 'add-employee' %}">
                         <i class="fas fa-user-plus"></i>
                         <span class="menu-label">اضافه کردن کارمند</span>
                     </a>
                 </li>
             {% endif %} 
             <li class="nav-item">
-                <a class="nav-link" href="{% url 'logout' %}">
+                <a class="nav-link {% if request.resolver_match.url_name == 'logout' %} active {% endif %}" href="{% url 'logout' %}">
                     <i class="fas fa-sign-out-alt"></i>
                     <span class="menu-label">خروج</span>
                 </a>

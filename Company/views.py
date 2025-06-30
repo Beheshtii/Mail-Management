@@ -1,7 +1,8 @@
 from urllib.request import Request
 from django.contrib.auth import login, logout
+from django.core.paginator import Paginator, PageNotAnInteger, EmptyPage
 from django.dispatch import receiver
-from django.shortcuts import render, redirect, reverse
+from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.views.generic import View, ListView
 from django.utils.decorators import method_decorator
 from django.contrib.auth.decorators import login_required
@@ -17,8 +18,6 @@ from .forms import *
 
 # Create your views here.
 
-
-
 def administrator_required(view_func):
     def check_user(request, *args, **kwargs):
         if request.user.is_authenticated and (request.user.is_administrator):
@@ -28,10 +27,16 @@ def administrator_required(view_func):
 
 class LoginView(View):
     def get(self, request):
+        if request.user.is_authenticated:
+            return redirect(reverse('dashboard'))
+
         form = LoginForm()
         return render(request, 'login.html', {'form': form})
 
     def post(self, request):
+        if request.user.is_authenticated:
+            return redirect(reverse('dashboard'))
+
         form = LoginForm(request.POST)
         if form.is_valid():
             username = form.cleaned_data.get('username')
@@ -50,19 +55,22 @@ class LoginView(View):
         return render(request, 'login.html', {'form': form})
 
 @method_decorator(login_required, name='dispatch')
+class HomeView(View):
+    def get(self, request):
+        return redirect('dashboard')
+
+@method_decorator(login_required, name='dispatch')
 class DashboardView(View):
     def get_context_data(self, request):
         user = request.user
         department = user.department
         today = timezone.now().date()
 
-        letters_filter = Q(receiver=department) | Q(receiver__url_title='all')
-
         context = {
             'department': department,
             'user': user,
 
-            'count_letters_today': Letter.objects.filter(letters_filter & Q(created_at__date=today)).count(),
+            'count_letters_today': Letter.objects.filter(Q(receiver=department) & Q(created_at__date=today)).count(),
             'count_letters_department': Letter.objects.filter(receiver=department).count(),
         }
 
@@ -128,6 +136,23 @@ class ProfileView(View):
         }
         return render(request, 'profile.html', context)
 
+@method_decorator(login_required, name='dispatch')
+class ChangePasswordView(View):
+    def get(self, request):
+        form = ChangePasswordForm()
+        return render(request, 'change_password.html', {'form': form})
+
+    def post(self, request):
+        form = ChangePasswordForm(request.POST)
+        user = request.user
+        if form.is_valid():
+            password = form.cleaned_data.get('password')
+            user.set_password(password)
+            user.save()
+            messages.success(request, 'کلمه عبور با موفقیت تغییر کرد')
+
+        return render(request, 'change_password.html', {'form': form})
+
 @method_decorator(administrator_required, name='dispatch')
 class EmployeeView(View):
     def get(self, request):
@@ -158,25 +183,46 @@ class ChangeStatusView(View):
 
 class EmployeeLettersView(View):
     def get(self, request):
+        ITEMS_PER_PAGE = 10
+
+        page_number = request.GET.get('page', 1)
+
         if request.user.is_administrator:
-            letters = Letter.objects.all()
+            letters = Letter.objects.all().order_by('-created_at')
         else:
-            letters = Letter.objects.filter(receiver=request.user.department).all()
+            letters = Letter.objects.filter(receiver=request.user.department).order_by('-created_at')
 
         departments = Department.objects.all()
 
+        paginator = Paginator(letters, ITEMS_PER_PAGE)
+
+        try:
+            page_obj = paginator.page(page_number)
+        except PageNotAnInteger:
+            page_obj = paginator.page(1)
+        except EmptyPage:
+            page_obj = paginator.page(paginator.num_pages)
+
         context = {
-            'letters': letters,
+            'letters': page_obj,
             'departments': departments,
+            'for_user': True,
+            'page_obj': page_obj,
         }
 
         department = request.GET.get('department')
+        username = request.GET.get('username')
+
         if department and request.user.is_administrator:
-            letters = Letter.objects.filter(receiver__url_title=department)
-            departments = Department.objects.all()
+            letters = Letter.objects.filter(receiver__url_title=department).order_by('-created_at')
+            paginator = Paginator(letters, ITEMS_PER_PAGE)
+            page_obj = paginator.page(page_number)
+
             context = {
-                'letters': letters,
+                'letters': page_obj,
                 'departments': departments,
+                'for_user': True,
+                'page_obj': page_obj,
             }
 
             content = render_to_string('includes/letters_include.html', context)
@@ -184,8 +230,25 @@ class EmployeeLettersView(View):
                 'content': content
             })
 
+        elif username and request.user.is_administrator:
+            User = Employee.objects.filter(username=username).first()
+            letters = Letter.objects.filter(sender=User).order_by('-created_at')
+            paginator = Paginator(letters, ITEMS_PER_PAGE)
+            page_obj = paginator.page(page_number)
+
+            context = {
+                'letters': page_obj,
+                'departments': departments,
+                'for_user': False,
+                'page_obj': page_obj,
+            }
 
         return render(request, 'letters.html', context)
+
+@method_decorator(login_required, name='dispatch')
+class EditLetterView(View):
+    def get(self, request):
+        pass
 
 @method_decorator(administrator_required, name='dispatch')
 class AddEmployeeView(View):
@@ -201,6 +264,24 @@ class AddEmployeeView(View):
 
         return render(request, 'add_new_employee.html', {'form': form})
 
+@method_decorator(administrator_required, name='dispatch')
+class EditEmployeeView(View):
+    def get(self, request, username):
+        user = get_object_or_404(Employee, username=username)
+        form = EditEmployeeModelForm(instance=user)
+        return render(request, 'edit_employee_department.html', {'form': form, 'user': user})
+
+    def post(self, request, username):
+        user = get_object_or_404(Employee, username=username)
+        form = EditEmployeeModelForm(request.POST, instance=user)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'اطلاعات با موفقیت ذخیره شد')
+
+        return render(request, 'edit_employee_department.html', {'form': form, 'user': user})
+
+@method_decorator(login_required, name='dispatch')
 class LogoutView(View):
     def get(self, request):
         logout(request)

@@ -1,5 +1,6 @@
 from django import template
 from jalali_date import datetime2jalali
+from datetime import datetime
 
 register = template.Library()
 
@@ -16,3 +17,7 @@ def show_jalali_datetime(value):
 @register.filter(name='convert_en_to_fa')
 def convert_en_to_fa(value):
     return en_to_fa(value)
+
+@register.filter
+def is_today(value):
+    return value.date() == datetime.now().date()

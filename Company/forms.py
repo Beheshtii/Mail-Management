@@ -2,7 +2,14 @@ from django import forms
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 from .models import *
+import os
 
+def validate_image_file(value):
+    if value:
+        valid_extensions = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp']
+        ext = os.path.splitext(value.name)[1].lower()
+        if ext not in valid_extensions:
+            raise ValidationError('فقط فایل‌های تصویری مجاز هستند')
 
 class SubmitLetterForm(forms.Form):
     PRIORITY_CHOICES = (
@@ -55,7 +62,8 @@ class SubmitLetterForm(forms.Form):
             'class': 'form-control',
             'accept': 'image/*'
         }),
-        label='آپلود عکس'
+        label='آپلود عکس',
+        validators=[validate_image_file]
     )
 
 class ProfileModelForm(forms.ModelForm):
@@ -127,6 +135,7 @@ class ProfileModelForm(forms.ModelForm):
         }),
         label='تصویر پروفایل',
         required=False,
+        validators=[validate_image_file]
     )
 
     address = forms.CharField(
@@ -149,6 +158,35 @@ class ProfileModelForm(forms.ModelForm):
         label='درباره من',
         required=False,
     )
+
+class ChangePasswordForm(forms.Form):
+    password = forms.CharField(
+        max_length=100,
+        widget=forms.PasswordInput(
+            attrs={
+                'class': 'form-control',
+                'placeholder': 'کلمه عبور جدید'
+            }),
+        label='کلمه عبور'
+    )
+    confirm_password = forms.CharField(
+        max_length=100,
+        widget=forms.PasswordInput(
+            attrs={
+                'class': 'form-control',
+                'placeholder': 'تکرار کلمه عبور جدید'
+            }),
+        label='تکرار کلمه عبور'
+    )
+
+    def clean_confirm_password(self):
+        password = self.cleaned_data.get('password')
+        confirm_password = self.cleaned_data.get('confirm_password')
+
+        if password == confirm_password:
+            return confirm_password
+
+        raise ValidationError('پسورد با تکرارش برابر نیست')
 
 class LoginForm(forms.Form):
     username = forms.CharField(
@@ -236,7 +274,7 @@ class AddNewEmployeeModelForm(forms.ModelForm):
         queryset=Department.objects.all(),
         widget=forms.Select(attrs={'class': 'form-select'}),
         label='بخش مورد نظر',
-        to_field_name='url_title'  # اگر می‌خواهید با url_title نمایش داده شود
+        to_field_name='url_title'
     )
 
     def clean_confirm_password(self):
@@ -255,6 +293,27 @@ class AddNewEmployeeModelForm(forms.ModelForm):
             employee.save()
         return employee
 
+class EditEmployeeModelForm(forms.ModelForm):
+    class Meta:
+        model = Employee
+        fields = ('is_administrator', 'is_staff', 'department')
 
+    department = forms.ModelChoiceField(
+        queryset=Department.objects.all(),
+        widget=forms.Select(attrs={'class': 'form-select'}),
+        label='بخش مورد نظر',
+        to_field_name='url_title'
+    )
 
+    is_administrator = forms.BooleanField(
+        widget=forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+        label='مدیر کل',
+        required=False
+    )
+
+    is_staff = forms.BooleanField(
+        widget=forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+        label='مدیر',
+        required=False
+    )
 

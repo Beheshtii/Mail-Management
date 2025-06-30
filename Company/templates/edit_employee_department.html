@@ -1,0 +1,59 @@
+{% extends 'shared/_layout.html' %}
+{% load static %}
+
+{% block title %}
+	ویرایش اطلاعات {{ user.get_full_name }}
+{% endblock %}
+
+{% block content %}
+<div class="main-content justify-content-center" id="mainContent">
+    <div class="row mb-4">
+        <div class="col-md-3"></div>
+        {% if user %}
+        	<div class="col-md-6">
+                <div class="chart-card">
+                    <img src="{% if user.avatar %} {{ user.avatar.url }} {% else %} {% static 'images/default-avatar.png' %} {% endif %}" class="mx-auto d-block" alt="User" width="200" height="200">
+                    <p class="text-center" >{{ user.get_full_name }}</p>
+
+                    <div class="alert alert-info">
+                        <div class="pe-3 mb-2 mb-md-0">نام و نام خانودگی: <strong>{{ user.get_full_name }}</strong></div>
+                        <div class="pe-3 mb-2 mb-md-0">دپارتمان: <strong>{% if user.department %}{{ user.department }}{% else %}نامشخص{% endif %} </strong></div>
+                    </div>
+
+                    <hr>
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="alert alert-warning text-center"><strong>فقط در صورتی گزینه های زیر را فعال که میخواهید فرد مدیر باشد</strong></div>
+                        <div class="form-check form-switch">
+                            {{ form.is_administrator.label }}
+                            {{ form.is_administrator }}
+                        </div>
+                        <div class="form-check form-switch">
+                            {{ form.is_staff }}
+                            {{ form.is_staff.label }}
+                        </div>
+                        <hr>
+
+                        {{ form.department }}
+
+                        <button type="submit" class="btn btn-submit">ذخیره کردن اطلاعات</button>
+                    </form>
+                </div>
+            </div>
+
+        {% else %}
+            <div class="col-md-6">
+                <div class="chart-card">
+                    <div class="alert alert-danger">کاربر مدنظر یافت نشد</div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+
+{% block script %}
+	{% include 'includes/script_include.html' with form=form messages=messages %}
+{% endblock %}
