@@ -14,7 +14,7 @@
                 <!-- ردیف اول: ارسال&zwnj;کننده - دریافت&zwnj;کننده - تاریخ -->
                 <div class="letter-header w-100 row text-center text-md-start d-flex justify-content-between flex-wrap">
                     <div class="col-12 col-sm-12 col-md-4 mb-2">
-                        <i class="fas fa-user-edit me-2"></i>ارسال کننده: <span>{{ letter.sender.get_full_name }}</span>
+                        <i class="fas fa-user-edit me-2"></i>ارسال کننده: <span>{{ letter.sender.get_full_name }} ({{ letter.sender.department }})</span>
                     </div>
                     <div class="col-12 col-sm-12 col-md-4 mb-2">
                         <i class="fas fa-user-tag me-2"></i>دریافت کننده: <span>{{ letter.receiver.title }}</span>
@@ -58,6 +58,7 @@
                         <br>
                         <div class="col-md-2">
                             <a class="btn btn-outline-primary" href="{% url 'edit-letter' letter_id=letter.letter_id %}">ویرایش</a>
+                            <a class="btn btn-outline-danger" onclick="deleteLetter({{ letter.letter_id }})">حذف</a>
                         </div>
                     {% endif %}
                 </div>

@@ -14,9 +14,8 @@
     <div class="row mb-4">
         <div class="col-md-3"></div>
         <div class="col-md-6">
+            <div class="chart-card">
             {% if letter %}
-            	<div class="chart-card">
-
                     <form method="POST" enctype="multipart/form-data">
                         {% csrf_token %}
                         {{ form.title }}
@@ -44,10 +43,10 @@
 
                         <button type="submit" class="btn btn-submit">ذخیره کردن تغییرات</button>
                     </form>
-                </div>
             {% else %}
-                <div class="alert alert-danger">یافت نشد</div>
+                <div class="alert alert-danger">نامه مدنظر یافت نشد</div>
             {% endif %}
+            </div>
         </div>
     </div>
 </div>

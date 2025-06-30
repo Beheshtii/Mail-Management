@@ -24,3 +24,51 @@ function filterByDepartment(department){
         }
     )
 }
+
+// function deleteLetter(letterId){
+//     console.log(letterId)
+//     $.get('/letter/delete/?letter_id=' + letterId).then( res => {
+//
+//         $('#letters').html(res.content)
+//
+//         Swal.fire({
+//           title: "اعلان",
+//           text: res.text,
+//           icon: res.icon,
+//           confirmButtonText: 'OK',
+//         });
+//         }
+//     )
+// }
+
+function deleteLetter(letterId) {
+    Swal.fire({
+        title: 'آیا مطمئن هستید؟',
+        text: "این عمل قابل بازگشت نیست!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'بله، حذف شود!',
+        cancelButtonText: 'انصراف'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.get('/letter/delete/?letter_id=' + letterId).then(function(res) {
+                $('#letters').html(res.content);
+
+                Swal.fire({
+                    title: "اعلان",
+                    text: res.text,
+                    icon: res.icon,
+                    confirmButtonText: 'OK',
+                });
+            }).catch(function(error) {
+                Swal.fire({
+                    title: "خطا",
+                    text: "عملیات حذف انجام نشد",
+                    icon: "error"
+                });
+            });
+        }
+    });
+}

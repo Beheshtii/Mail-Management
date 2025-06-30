@@ -300,9 +300,12 @@ class EditEmployeeModelForm(forms.ModelForm):
 
     department = forms.ModelChoiceField(
         queryset=Department.objects.all(),
-        widget=forms.Select(attrs={'class': 'form-select'}),
+        widget=forms.Select(attrs={
+            'class': 'form-select'
+        }),
         label='بخش مورد نظر',
-        to_field_name='url_title'
+        empty_label="---------",  # برای نمایش گزینه خالی اول
+        required=True
     )
 
     is_administrator = forms.BooleanField(
@@ -316,7 +319,6 @@ class EditEmployeeModelForm(forms.ModelForm):
         label='مدیر',
         required=False
     )
-
 
 class EditLetterModelForm(forms.ModelForm):
     class Meta:

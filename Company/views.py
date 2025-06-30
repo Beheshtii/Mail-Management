@@ -190,7 +190,7 @@ class EmployeeLettersView(View):
         if request.user.is_administrator:
             letters = Letter.objects.all().order_by('-created_at')
         else:
-            letters = Letter.objects.filter(receiver=request.user.department).order_by('-created_at')
+            letters = Letter.objects.filter(Q(receiver=request.user.department) | Q(sender=request.user)).order_by('-created_at')
 
         departments = Department.objects.all()
 
@@ -208,13 +208,22 @@ class EmployeeLettersView(View):
             'departments': departments,
             'for_user': True,
             'page_obj': page_obj,
+            'request': request
         }
 
         department = request.GET.get('department')
         username = request.GET.get('username')
 
-        if department and request.user.is_administrator:
-            letters = Letter.objects.filter(receiver__url_title=department).order_by('-created_at')
+        if department:
+            if department == "my-incoming-letters":
+                letters = Letter.objects.filter(sender=request.user).order_by('-created_at')
+            elif department == "my-sent-letters":
+                letters = Letter.objects.filter(receiver__url_title=request.user.department.url_title).order_by('-created_at')
+            elif department == "all-letters":
+                letters = Letter.objects.filter(Q(receiver=request.user.department) | Q(sender=request.user)).order_by('-created_at')
+            elif request.user.is_administrator:
+                letters = Letter.objects.filter(receiver__url_title=department).order_by('-created_at')
+
             paginator = Paginator(letters, ITEMS_PER_PAGE)
             page_obj = paginator.page(page_number)
 
@@ -223,6 +232,7 @@ class EmployeeLettersView(View):
                 'departments': departments,
                 'for_user': True,
                 'page_obj': page_obj,
+                'request': request
             }
 
             content = render_to_string('includes/letters_include.html', context)
@@ -241,6 +251,7 @@ class EmployeeLettersView(View):
                 'departments': departments,
                 'for_user': False,
                 'page_obj': page_obj,
+                'request': request
             }
 
         return render(request, 'letters.html', context)
@@ -268,6 +279,33 @@ class EditLetterView(View):
             messages.success(request, 'تغییرات نامه با موفقیت ثبت شد')
 
         return render(request, 'edit_letter.html', {'letter': letter, 'form': form})
+
+@method_decorator(login_required, name='dispatch')
+class DeleteLetterView(View):
+    def get(self, request):
+        letter_id = request.GET.get('letter_id')
+        letter = Letter.objects.filter(letter_id=letter_id, sender=request.user).first()
+        if letter:
+            print('یافت شد')
+            letter.delete()
+            json_res = {
+                'text': 'نامه مدنظر با موفقیت حذف شد',
+                'icon': 'success',
+            }
+        else:
+            json_res = {
+                'text': 'نامه مدنظر یافت نشد',
+                'icon': 'error'
+            }
+
+        if request.user.is_administrator:
+            letters = Letter.objects.all().order_by('-created_at')
+        else:
+            letters = Letter.objects.filter(Q(receiver=request.user.department) | Q(sender=request.user)).order_by('-created_at')
+
+        content = render_to_string('includes/letters_include.html', {'letters': letters, 'request': request})
+        json_res['content'] = content
+        return JsonResponse(json_res)
 
 @method_decorator(administrator_required, name='dispatch')
 class AddEmployeeView(View):
