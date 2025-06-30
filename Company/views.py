@@ -221,6 +221,9 @@ class EmployeeLettersView(View):
                 letters = Letter.objects.filter(receiver__url_title=request.user.department.url_title).order_by('-created_at')
             elif department == "all-letters":
                 letters = Letter.objects.filter(Q(receiver=request.user.department) | Q(sender=request.user)).order_by('-created_at')
+            elif department == "my-sent-letters-today":
+                today = timezone.now().date()
+                letters = Letter.objects.filter(receiver__url_title=request.user.department.url_title, created_at__date=today).order_by('-created_at')
             elif request.user.is_administrator:
                 letters = Letter.objects.filter(receiver__url_title=department).order_by('-created_at')
 
