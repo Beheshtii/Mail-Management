@@ -9,17 +9,19 @@
         </div>
 
         <div class="stat-desc">تعداد نامه های ارسالی: {{ employee.sent_letters.count }}</div>
-        <div class="stat-value">حوضه فعالیت: {% if employee.department != None %}{{ employee.department }}{% else %}نامشخص{% endif %}</div>
+        <div class="stat-value">دپارتمان: {% if employee.department != None %}{{ employee.department }}{% else %}نامشخص{% endif %}</div>
 
         <br>
 
         <a class="btn btn-outline-primary" href="{% url 'employee-letters' %}?username={{ employee.username }}">نامه ها</a>
         <a class="btn btn-outline-warning" href="{% url 'edit-employee' username=employee.username %}">ویرایش دپارتمان</a>
+        {% if not employee.is_administrator %}
             {% if employee.is_active %}
                 <a class="btn btn-outline-danger" onclick="changeUserStatus({{ employee.id }})">مسدود کردن</a>
             {% else %}
                 <a class="btn btn-outline-success" onclick="changeUserStatus({{ employee.id }})">لغو مسدودیت</a>
             {% endif %}
+        {% endif %}
 
 
     </div>

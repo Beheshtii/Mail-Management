@@ -12,29 +12,33 @@
         {% if user %}
         	<div class="col-md-6">
                 <div class="chart-card">
-                    <img src="{% if user.avatar %} {{ user.avatar.url }} {% else %} {% static 'images/default-avatar.png' %} {% endif %}" class="mx-auto d-block" alt="User" width="200" height="200">
-                    <br>
-                    <p class="text-center" >{{ user.get_full_name }}</p>
+                    {% if departments %}
+                        <img src="{% if user.avatar %} {{ user.avatar.url }} {% else %} {% static 'images/default-avatar.png' %} {% endif %}" class="mx-auto d-block" alt="User" width="200" height="200">
+                        <br>
+                        <p class="text-center" >{{ user.get_full_name }}</p>
 
-                    <hr>
-                    <form method="POST">
-                        {% csrf_token %}
-
-                        <div class="alert alert-warning text-center"><strong>فقط در صورتی گزینه های زیر را فعال که میخواهید فرد مدیر باشد</strong></div>
-                        <div class="form-check form-switch">
-                            {{ form.is_administrator.label }}
-                            {{ form.is_administrator }}
-                        </div>
-                        <div class="form-check form-switch">
-                            {{ form.is_staff }}
-                            {{ form.is_staff.label }}
-                        </div>
                         <hr>
+                        <form method="POST">
+                            {% csrf_token %}
 
-                        {{ form.department }}
+                            <div class="alert alert-warning text-center"><strong>فقط در صورتی گزینه های زیر را فعال که میخواهید فرد مدیر باشد</strong></div>
+                            <div class="form-check form-switch">
+                                {{ form.is_administrator.label }}
+                                {{ form.is_administrator }}
+                            </div>
+                            <div class="form-check form-switch">
+                                {{ form.is_staff }}
+                                {{ form.is_staff.label }}
+                            </div>
+                            <hr>
 
-                        <button type="submit" class="btn btn-submit">ذخیره کردن اطلاعات</button>
-                    </form>
+                            {{ form.department }}
+
+                            <button type="submit" class="btn btn-submit">ذخیره کردن اطلاعات</button>
+                        </form>
+                    {% else %}
+                        <div class="alert alert-danger">مدیر عزیز باید اول دپارتمان ثبت کنید</div>
+                    {% endif %}
                 </div>
             </div>
 

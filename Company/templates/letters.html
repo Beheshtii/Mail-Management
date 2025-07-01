@@ -21,7 +21,7 @@
                                 <option selected="" disabled="">فیلتر بر اساس</option>
                             {% if request.user.is_administrator and for_user == True %}
                                 {% for department in departments %}
-                                    <option value="{{ department.url_title }}">{{ department.title }}</option>
+                                    <option value="{{ department.url_title }}">دپارتمان {{ department.title }}</option>
                                 {% endfor %}
                             {% endif %}
                                     <option value="all-letters">تمامی نامه ها</option>
@@ -78,9 +78,9 @@
                 {% endif %}
         {% else %}
             {% if not request.user.is_administrator %}
-                <div class="alert alert-danger">مدیریت هنوز برای شما دپارتمان تعیین نکرده به همین دلیل اجازه ارسال نامه ندارید</div>
+                <div class="alert alert-danger">مدیریت هنوز برای شما دپارتمان تعیین نکرده به همین دلیل اجازه دیدن نامه ها را ندارید</div>
             {% else %}
-                <div class="alert alert-danger">مدیر عزیز باید اول ثبت کنید تا این بخش باز شود یا ( هنوز برای خودت دپارتمان ثبت نکردی )</div>
+                <div class="alert alert-danger">مدیر عزیز باید اول دپارتمان ثبت کنید تا این بخش باز شود یا هنوز برای خودتان دپارتمان ثبت نکردی</div>
         {% endif %}
         {% endif %}
     </div>

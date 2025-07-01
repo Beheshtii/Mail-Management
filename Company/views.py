@@ -69,7 +69,6 @@ class DashboardView(View):
         context = {
             'department': department,
             'user': user,
-
             'count_letters_today': Letter.objects.filter(Q(receiver=department) & Q(created_at__date=today)).count(),
             'count_letters_department': Letter.objects.filter(receiver=department).count(),
         }
@@ -100,13 +99,14 @@ class DashboardView(View):
 
     def post(self, request):
         form = SubmitLetterForm(request.POST, request.FILES)
-        context = self.get_context_data(request)
 
         if form.is_valid():
             self.process_form_data(form, request.user)
             messages.success(request, 'نامه با موفقیت ثبت شد')
         else:
             messages.error(request, 'خطا در فرم. لطفا اطلاعات را بررسی کنید')
+
+        context = self.get_context_data(request)
 
         form = SubmitLetterForm()
         context['form'] = form
@@ -314,32 +314,36 @@ class DeleteLetterView(View):
 class AddEmployeeView(View):
     def get(self, request):
         form = AddNewEmployeeModelForm()
-        return render(request, 'add_new_employee.html', {'form': form})
+        departments = Department.objects.all()
+        return render(request, 'add_new_employee.html', {'form': form, 'departments': departments})
 
     def post(self, request):
         form = AddNewEmployeeModelForm(request.POST)
+        departments = Department.objects.all()
         if form.is_valid():
             form.save()
             messages.success(request, 'کارمند با موفقیت اضافه شد')
 
-        return render(request, 'add_new_employee.html', {'form': form})
+        return render(request, 'add_new_employee.html', {'form': form, 'departments': departments})
 
 @method_decorator(administrator_required, name='dispatch')
 class EditEmployeeView(View):
     def get(self, request, username):
         user = get_object_or_404(Employee, username=username)
+        departments = Department.objects.all()
         form = EditEmployeeModelForm(instance=user)
-        return render(request, 'edit_employee_department.html', {'form': form, 'user': user})
+        return render(request, 'edit_employee_department.html', {'form': form, 'user': user, 'departments': departments})
 
     def post(self, request, username):
         user = get_object_or_404(Employee, username=username)
+        departments = Department.objects.all()
         form = EditEmployeeModelForm(request.POST, instance=user)
 
         if form.is_valid():
             form.save()
             messages.success(request, 'اطلاعات با موفقیت ذخیره شد')
 
-        return render(request, 'edit_employee_department.html', {'form': form, 'user': user})
+        return render(request, 'edit_employee_department.html', {'form': form, 'user': user, 'departments': departments})
 
 @method_decorator(login_required, name='dispatch')
 class LogoutView(View):
@@ -364,7 +368,6 @@ class DepartmentView(View):
 
         departments = Department.objects.all()
         return render(request, 'departments.html', {'departments': departments, 'form': form})
-
 
 @method_decorator(administrator_required, name='dispatch')
 class DeleteDepartmentView(View):

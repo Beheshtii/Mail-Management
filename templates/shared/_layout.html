@@ -1,3 +1,5 @@
+{% load polls_extras %}
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -23,33 +25,47 @@
         </div>
         <ul class="nav flex-column">
             <li class="nav-item">
-                <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %} active {% endif %}" href="#">
+                <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %} active {% endif %}" href="{% url 'dashboard' %}">
                     <i class="fas fa-home"></i>
                     <span class="menu-label">داشبورد</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="users.html">
-                    <i class="fas fa-users"></i>
-                    <span class="menu-label"> + کاربران</span>
+                <a class="nav-link {% if request.resolver_match.url_name == 'profile' %} active {% endif %}"  href="{% url 'profile' %}">
+                    <i class="fa fa-user"></i>
+                    <span class="menu-label">پروفایل</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <i class="fas fa-flask"></i>
-                    <span class="menu-label">آزمایشات</span>
+                <a class="nav-link {% if request.resolver_match.url_name == 'employee-letters' %} active {% endif %}" href="{% url 'employee-letters' %}">
+                    <i class="fa fa-envelope"></i>
+                    <span class="menu-label">نامه ها</span>
                 </a>
             </li>
+            {% if request.user.is_administrator %}
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'employee' %} active {% endif %}" href="{% url 'employee' %}">
+                        <i class="fa fa-users"></i>
+                        <span class="menu-label">کارمندان</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'department' %} active {% endif %}" href="{% url 'department' %}">
+                        <i class="fas fa-building"></i>
+                        <span class="menu-label">دپارتمان ها</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'add-employee' %} active {% endif %}" href="{% url 'add-employee' %}">
+                        <i class="fas fa-user-plus"></i>
+                        <span class="menu-label">اضافه کردن کارمند</span>
+                    </a>
+                </li>
+            {% endif %}
             <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <i class="fas fa-file-alt"></i>
-                    <span class="menu-label">گزارشات</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <i class="fas fa-percent"></i>
-                    <span class="menu-label">درصدها</span>
+                <a class="nav-link {% if request.resolver_match.url_name == 'logout' %} active {% endif %}" href="{% url 'logout' %}">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="menu-label">خروج</span>
                 </a>
             </li>
         </ul>
@@ -101,7 +117,7 @@
                         <span class="menu-label">اضافه کردن کارمند</span>
                     </a>
                 </li>
-            {% endif %} 
+            {% endif %}
             <li class="nav-item">
                 <a class="nav-link {% if request.resolver_match.url_name == 'logout' %} active {% endif %}" href="{% url 'logout' %}">
                     <i class="fas fa-sign-out-alt"></i>

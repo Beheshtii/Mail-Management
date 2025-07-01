@@ -76,7 +76,7 @@ function deleteLetter(letterId) {
 function deleteDepartment(departmentId) {
     Swal.fire({
         title: 'آیا مطمئن هستید؟',
-        text: "این عمل قابل بازگشت نیست و بعد از تایید تمام نامه های مربوط به این دپارتمان حذف خواهد شد",
+        text: "این عمل قابل بازگشت نیست و بعد از تایید تمام نامه های مربوط به این دپارتمان حذف خواهد شد و کارمندان این دپارتمان به حالت تعلیق در خواهند آمد تا زمانی که دپارتمان جدید برای آنها درنظر گرفته شود",
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
