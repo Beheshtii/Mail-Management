@@ -13,69 +13,76 @@
 {% block content %}
 <div class="main-content" id="mainContent">
     <div class="row mb-4">
-
-        	<div class="col-md-12">
-                <div class="chart-card">
-                    <div class="col-md-6">
-                        <select class="form-select" id="importance" onchange="filterByDepartment(this.value)">
-                            <option selected="" disabled="">فیلتر بر اساس</option>
-                        {% if request.user.is_administrator and for_user == True %}
-                            {% for department in departments %}
-                            	<option value="{{ department.url_title }}">{{ department.title }}</option>
-                            {% endfor %}
-                        {% endif %}
-                                <option value="all-letters">تمامی نامه ها</option>
-                                <option value="my-incoming-letters">نامه های ارسالی من</option>
-                            	<option value="my-sent-letters">نامه های دریافتی من</option>
-                            	<option value="my-sent-letters-today">نامه های دریافتی من ( امروز )</option>
-                        </select>
+        {% if user.department is not None %}
+                <div class="col-md-12">
+                    <div class="chart-card">
+                        <div class="col-md-6">
+                            <select class="form-select" id="importance" onchange="filterByDepartment(this.value)">
+                                <option selected="" disabled="">فیلتر بر اساس</option>
+                            {% if request.user.is_administrator and for_user == True %}
+                                {% for department in departments %}
+                                    <option value="{{ department.url_title }}">{{ department.title }}</option>
+                                {% endfor %}
+                            {% endif %}
+                                    <option value="all-letters">تمامی نامه ها</option>
+                                    <option value="my-incoming-letters">نامه های ارسالی من</option>
+                                    <option value="my-sent-letters">نامه های دریافتی من</option>
+                                    <option value="my-sent-letters-today">نامه های دریافتی من ( امروز )</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
+
+            <div id="letters">
+                {% include 'includes/letters_include.html' with letters=letters request=request %}
             </div>
 
-        <div id="letters">
-            {% include 'includes/letters_include.html' with letters=letters request=request %}
-        </div>
-
-            {% if page_obj.has_other_pages %}
-            	    <nav aria-label="Page navigation">
-                        <ul class="pagination justify-content-center">
-                            {% if page_obj.has_previous %}
-                                <li class="page-item">
-                                    <a class="page-link" href="?page=1" aria-label="First">
-                                        <span aria-hidden="true">&laquo;</span>
-                                    </a>
-                                </li>
-                                <li class="page-item">
-                                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
-                                        <span aria-hidden="true">&lsaquo;</span>
-                                    </a>
-                                </li>
-                            {% endif %}
-
-                            {% for num in page_obj.paginator.page_range %}
-                                {% if page_obj.number == num %}
-                                    <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
-                                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
-                                    <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                {% if page_obj.has_other_pages %}
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination justify-content-center">
+                                {% if page_obj.has_previous %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page=1" aria-label="First">
+                                            <span aria-hidden="true">&laquo;</span>
+                                        </a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                                            <span aria-hidden="true">&lsaquo;</span>
+                                        </a>
+                                    </li>
                                 {% endif %}
-                            {% endfor %}
 
-                            {% if page_obj.has_next %}
-                                <li class="page-item">
-                                    <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
-                                        <span aria-hidden="true">&rsaquo;</span>
-                                    </a>
-                                </li>
-                                <li class="page-item">
-                                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}" aria-label="Last">
-                                        <span aria-hidden="true">&raquo;</span>
-                                    </a>
-                                </li>
-                        {% endif %}
-                    </ul>
-                </nav>
-            {% endif %}
+                                {% for num in page_obj.paginator.page_range %}
+                                    {% if page_obj.number == num %}
+                                        <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                                    {% endif %}
+                                {% endfor %}
+
+                                {% if page_obj.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                                            <span aria-hidden="true">&rsaquo;</span>
+                                        </a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}" aria-label="Last">
+                                            <span aria-hidden="true">&raquo;</span>
+                                        </a>
+                                    </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                {% endif %}
+        {% else %}
+            {% if not request.user.is_administrator %}
+                <div class="alert alert-danger">مدیریت هنوز برای شما دپارتمان تعیین نکرده به همین دلیل اجازه ارسال نامه ندارید</div>
+            {% else %}
+                <div class="alert alert-danger">مدیر عزیز باید اول ثبت کنید تا این بخش باز شود یا ( هنوز برای خودت دپارتمان ثبت نکردی )</div>
+        {% endif %}
+        {% endif %}
     </div>
 </div>
 

@@ -1,0 +1,43 @@
+{% extends 'shared/_layout.html' %}
+{% load static %}
+
+{% block title %}
+	دپارتمان ها
+{% endblock %}
+
+{% block content %}
+    <div class="main-content" id="employeeContent">
+        <div class="dashboard-header mb-4">
+            <div>
+                <h2>دپارتمان ها</h2>
+            </div>
+        </div>
+
+        <div class="row md-4" id="departments">
+            {% include 'includes/departments_include.html' with departments=departments %}
+        </div>
+
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="chart-card">
+                    <div class="alert alert-info"><strong>شما مبتوانید از طریق فرم زیر دپارتمان ثبت کنید</strong></div>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            {{ form.title }}
+                        </div>
+
+                        <button type="submit" class="btn btn-submit">ثبت دپارتمان</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block script %}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    {% include 'includes/script_include.html' with form=form messages=messages %}
+{% endblock %}

@@ -72,3 +72,34 @@ function deleteLetter(letterId) {
         }
     });
 }
+
+function deleteDepartment(departmentId) {
+    Swal.fire({
+        title: 'آیا مطمئن هستید؟',
+        text: "این عمل قابل بازگشت نیست و بعد از تایید تمام نامه های مربوط به این دپارتمان حذف خواهد شد",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'بله، حذف شود!',
+        cancelButtonText: 'انصراف'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.get('/department/delete/?department_id=' + departmentId).then(function(res) {
+                $('#departments').html(res.content);
+                Swal.fire({
+                    title: "اعلان",
+                    text: res.text,
+                    icon: res.icon,
+                    confirmButtonText: 'OK',
+                });
+            }).catch(function(error) {
+                Swal.fire({
+                    title: "خطا",
+                    text: "عملیات حذف انجام نشد",
+                    icon: "error"
+                });
+            });
+        }
+    });
+}

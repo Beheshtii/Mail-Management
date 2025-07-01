@@ -21,4 +21,7 @@ urlpatterns = [
     path('letter/edit/<str:letter_id>', views.EditLetterView.as_view(), name='edit-letter'),
     path('letter/delete/', views.DeleteLetterView.as_view(), name='delete-letter'),
 
+    path('department/', views.DepartmentView.as_view(), name='department'),
+    path('department/delete/', views.DeleteDepartmentView.as_view(), name='delete-department'),
+
 ]

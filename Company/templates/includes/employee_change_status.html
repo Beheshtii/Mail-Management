@@ -9,7 +9,7 @@
         </div>
 
         <div class="stat-desc">تعداد نامه های ارسالی: {{ employee.sent_letters.count }}</div>
-        <div class="stat-value">حوضه فعالیت: {% if user.department %}{{ employee.department }}{% else %}نامشخص{% endif %}</div>
+        <div class="stat-value">حوضه فعالیت: {% if employee.department != None %}{{ employee.department }}{% else %}نامشخص{% endif %}</div>
 
         <br>
 

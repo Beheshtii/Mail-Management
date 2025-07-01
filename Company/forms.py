@@ -400,3 +400,15 @@ class EditLetterModelForm(forms.ModelForm):
             self.fields['attachment'].help_text = f'فایل فعلی: {current_file}'
             self.fields['attachment'].widget.attrs['data-current-file'] = current_file
 
+class AddNewDepartmentModelForm(forms.ModelForm):
+    class Meta:
+        model = Department
+        fields = ('title', )
+
+    title = forms.CharField(
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'عنوان دپارتمان....'}),
+        required=True,
+        max_length=50,
+        label='عنوان دپارتمان'
+    )
+

@@ -5,9 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a2fb3849-0b29-48d0-ae26-5d1c488d7e4e" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Company/templates/departments.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Company/templates/includes/departments_include.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/forms.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/templates/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/templates/includes/employee_change_status.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/includes/employee_change_status.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/templates/includes/letters_include.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/includes/letters_include.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Company/templates/letters.html" beforeDir="false" afterPath="$PROJECT_DIR$/Company/templates/letters.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Company/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Company/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/Company/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/letter.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/letter.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/js/custom.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/js/custom.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/shared/_layout.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/shared/_layout.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -163,7 +175,8 @@
       <workItem from="1751284110953" duration="3706000" />
       <workItem from="1751288146602" duration="10826000" />
       <workItem from="1751299729690" duration="2686000" />
-      <workItem from="1751304425004" duration="3616000" />
+      <workItem from="1751304425004" duration="3790000" />
+      <workItem from="1751368490096" duration="7171000" />
     </task>
     <servers />
   </component>

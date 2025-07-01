@@ -85,8 +85,14 @@
             {% if request.user.is_administrator %}
                 <li class="nav-item">
                     <a class="nav-link {% if request.resolver_match.url_name == 'employee' %} active {% endif %}" href="{% url 'employee' %}">
-                        <i class="fas fa-users"></i>
+                        <i class="fa fa-users"></i>
                         <span class="menu-label">کارمندان</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'department' %} active {% endif %}" href="{% url 'department' %}">
+                        <i class="fas fa-building"></i>
+                        <span class="menu-label">دپارتمان ها</span>
                     </a>
                 </li>
                 <li class="nav-item">

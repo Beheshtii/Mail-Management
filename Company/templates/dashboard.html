@@ -16,64 +16,72 @@
             <span class="user-name">{{ user.get_full_name }}</span>
         </div>
     </div>
-    <div class="row mb-4">
-        <div class="col-lg-4 col-md-4 mb-4">
-            <div class="stat-card">
-                <div class="stat-title"> تعداد نامه های امروز {{  department.title }}</div>
-                <div class="stat-value">{{ count_letters_today }}</div></div>
-        </div>
-        <div class="col-lg-3 col-md-6 mb-3">
-            <div class="stat-card">
-                <div class="stat-title">تعداد کل نامه های {{ department.title }}</div>
-                <div class="stat-value">{{ count_letters_department }}</div>
+    {% if user.department is not None %}
+        <div class="row mb-4">
+            <div class="col-lg-4 col-md-4 mb-4">
+                <div class="stat-card">
+                    <div class="stat-title"> تعداد نامه های امروز {{  department.title }}</div>
+                    <div class="stat-value">{{ count_letters_today }}</div></div>
             </div>
-        </div>
-        {% if user.is_administrator %}
             <div class="col-lg-3 col-md-6 mb-3">
                 <div class="stat-card">
-                    <div class="stat-title">تعداد کل نامه ها</div>
-                    <div class="stat-value">{{ total_letters }}</div>
+                    <div class="stat-title">تعداد کل نامه های {{ department.title }}</div>
+                    <div class="stat-value">{{ count_letters_department }}</div>
                 </div>
             </div>
-        {% endif %}
-    </div>
-
-    {#    فرم ثبت نامه   #}
-    <div class="row mb-4">
-        <div class="col-md-12">
-            <div class="chart-card">
-                <div class="alert alert-success text-center"><strong>برای ثبت نامه میتونید از فرم زیر استفاده کنید</strong></div>
-                <form method="post" enctype="multipart/form-data">
-                    {% csrf_token %}
-
-                    <div class="mb-4">
-                        {{ form.title }}
+            {% if user.is_administrator %}
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-title">تعداد کل نامه ها</div>
+                        <div class="stat-value">{{ total_letters }}</div>
                     </div>
+                </div>
+            {% endif %}
+        </div>
 
-                    <div class="row row-equal-spacing">
-                        <div class="col-md-6">
-                            {{ form.priority }}
-                        </div>
-                        <div class="col-md-6">
-                            {{ form.department }}
-                        </div>
-                    </div>
+        {#    فرم ثبت نامه   #}
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="chart-card">
+                    <div class="alert alert-success text-center text-center"><strong>برای ثبت نامه میتوانید از فرم زیر استفاده کنید</strong></div>
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
 
-                    <div class="scrollable-container">
-                        <div class="scrollable-text">
-                            {{ form.content }}
-                        </div>
-                    </div>
+                            <div class="mb-4">
+                                {{ form.title }}
+                            </div>
 
-                    <div class="mb-4">
-                        {{ form.attachment }}
-                    </div>
+                            <div class="row row-equal-spacing">
+                                <div class="col-md-6">
+                                    {{ form.priority }}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ form.department }}
+                                </div>
+                            </div>
 
-                    <button type="submit" class="btn btn-submit">ثبت نامه</button>
-                </form>
+                            <div class="scrollable-container">
+                                <div class="scrollable-text">
+                                    {{ form.content }}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                {{ form.attachment }}
+                            </div>
+
+                            <button type="submit" class="btn btn-submit">ثبت نامه</button>
+                        </form>
+                </div>
             </div>
         </div>
-    </div>
+    {% else %}
+        {% if not request.user.is_administrator %}
+            <div class="alert alert-danger">مدیریت هنوز برای شما دپارتمان تعیین نکرده به همین دلیل اجازه ارسال نامه ندارید</div>
+        {% else %}
+            <div class="alert alert-danger">مدیر عزیز باید اول ثبت کنید تا این بخش باز شود یا ( هنوز برای خودت دپارتمان ثبت نکردی )</div>
+    {% endif %}
+    {% endif %}
 </div>
 {% endblock %}
 

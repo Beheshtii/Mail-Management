@@ -53,16 +53,17 @@
                             <span class="menu-label">تصویر اضافه شده</span></a>
                     {% endif %}
 
-                    {% if letter.sender.id == request.user.id %}
-                        <br>
-                        <br>
-                        <div class="col-md-2">
-                            <a class="btn btn-outline-primary" href="{% url 'edit-letter' letter_id=letter.letter_id %}">ویرایش</a>
-                            <a class="btn btn-outline-danger" onclick="deleteLetter({{ letter.letter_id }})">حذف</a>
-                        </div>
-                    {% endif %}
+
                 </div>
+
             </div>
+                {% if letter.sender.id == request.user.id %}
+                    <br>
+                    <div class="col-md-2">
+                        <a class="btn btn-outline-primary" href="{% url 'edit-letter' letter_id=letter.letter_id %}">ویرایش</a>
+                        <a class="btn btn-outline-danger" onclick="deleteLetter({{ letter.letter_id }})">حذف</a>
+                    </div>
+                {% endif %}
         </div>
     </div>
 {% endfor %}

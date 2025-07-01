@@ -181,6 +181,7 @@ class ChangeStatusView(View):
             'content': content
         })
 
+@method_decorator(login_required, name='dispatch')
 class EmployeeLettersView(View):
     def get(self, request):
         ITEMS_PER_PAGE = 10
@@ -289,7 +290,6 @@ class DeleteLetterView(View):
         letter_id = request.GET.get('letter_id')
         letter = Letter.objects.filter(letter_id=letter_id, sender=request.user).first()
         if letter:
-            print('یافت شد')
             letter.delete()
             json_res = {
                 'text': 'نامه مدنظر با موفقیت حذف شد',
@@ -346,3 +346,46 @@ class LogoutView(View):
     def get(self, request):
         logout(request)
         return redirect(reverse('login'))
+
+@method_decorator(administrator_required, name='dispatch')
+class DepartmentView(View):
+    def get(self, request):
+        form = AddNewDepartmentModelForm()
+        departments = Department.objects.all()
+        return render(request, 'departments.html', {'departments': departments, 'form': form})
+
+
+    def post(self, request):
+        form = AddNewDepartmentModelForm(request.POST)
+
+        if form.is_valid():
+           form.save()
+           messages.success(request,'دپارتمان با موفقت اضافه شد')
+
+        departments = Department.objects.all()
+        return render(request, 'departments.html', {'departments': departments, 'form': form})
+
+
+@method_decorator(administrator_required, name='dispatch')
+class DeleteDepartmentView(View):
+    def get(self, request):
+        department_id = request.GET.get('department_id')
+        print(department_id)
+        department = Department.objects.filter(id=department_id).first()
+        if department:
+            print(department.id)
+            department.delete()
+            json_res = {
+                'text': 'دپارتمان مدنظر با موفقیت حذف شد',
+                'icon': 'success',
+            }
+        else:
+            json_res = {
+                'text': 'دپارتمان مدنظر یافت نشد',
+                'icon': 'error'
+            }
+
+        departments = Department.objects.all()
+        content = render_to_string('includes/departments_include.html', {'departments': departments})
+        json_res['content'] = content
+        return JsonResponse(json_res)

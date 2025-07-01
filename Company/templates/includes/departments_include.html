@@ -1,0 +1,19 @@
+{% if departments %}
+    {% for department in departments %}
+        <div class="col-lg-6 col-md-6 mb-6">
+            <div class="stat-card">
+
+                <div class="stat-value">دپارتمان {{ department.title }}</div>
+                <div class="row mb-4">
+                    <div class="col-5 stat-desc">تعداد کارمندان: {{ department.employees.count }}</div>
+                    <div class="col-5 stat-desc">تعداد نامه ها: {{ department.received_letters.count }}</div>
+                </div>
+                <hr>
+                <div class="btn btn-outline-danger" onclick="deleteDepartment({{ department.id }})">حذف دپارتمان</div>
+
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-danger"><strong>دپارتمانی یافت نشد شما میتوانید از طریق فرم زیر دپارتمان اضافه کنید</strong></div>
+{% endif %}
