@@ -366,6 +366,7 @@ class DepartmentView(View):
            form.save()
            messages.success(request,'دپارتمان با موفقت اضافه شد')
 
+        form = AddNewDepartmentModelForm()
         departments = Department.objects.all()
         return render(request, 'departments.html', {'departments': departments, 'form': form})
 

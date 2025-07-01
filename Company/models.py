@@ -6,7 +6,7 @@ from django.utils.text import slugify
 
 
 class Department(models.Model):
-    title = models.CharField(max_length=100, verbose_name='عنوان دپارتمان')
+    title = models.CharField(max_length=100, unique=True, verbose_name='عنوان دپارتمان')
     url_title = models.SlugField(max_length=100, verbose_name='عنوان در URL', unique=True,  allow_unicode=True, blank=True)
 
     class Meta:
